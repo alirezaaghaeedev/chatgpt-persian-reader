@@ -1,0 +1,14 @@
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const vm = require('node:vm');
+const fs = require('node:fs');
+const Reader = vm.runInNewContext(fs.readFileSync(require('node:path').join(__dirname,'../extension/settings.js'),'utf8')+'\nReader;');
+test('Persian direction',()=>assert.equal(Reader.direction('سلام دنیا'),'rtl'));
+test('English direction',()=>assert.equal(Reader.direction('Hello world'),'ltr'));
+test('Mixed text beginning with English',()=>assert.equal(Reader.direction('FastAPI برای توسعه بک‌اند مناسب است'),'rtl'));
+test('Neutral direction',()=>assert.equal(Reader.direction('123 ...'),''));
+test('Original mode',()=>assert.equal(Reader.direction('سلام','original'),''));
+test('Forced RTL',()=>assert.equal(Reader.direction('English','rtl'),'rtl'));
+test('Size clamp',()=>assert.equal(Reader.normalize({size:100}).size,26));
+test('Surface preferences',()=>assert.equal(Reader.normalize({composerEnabled:false}).composerEnabled,false));
+test('Invalid font fallback',()=>assert.equal(Reader.normalize({font:'invalid'}).font,'vazir'));

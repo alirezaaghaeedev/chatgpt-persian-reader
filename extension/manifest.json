@@ -1,0 +1,42 @@
+{
+  "manifest_version": 3,
+  "name": "Persian Reader for ChatGPT",
+  "version": "1.2.1",
+  "description": "Improve Persian and mixed-language readability in ChatGPT with custom typography, RTL layout, and local font controls.",
+  "permissions": [
+    "storage"
+  ],
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "\u0641\u0627\u0631\u0633\u06cc\u200c\u062e\u0648\u0627\u0646 ChatGPT",
+    "default_icon": {
+      "16": "icons/icon-16.png",
+      "32": "icons/icon-32.png",
+      "48": "icons/icon-48.png",
+      "128": "icons/icon-128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://chatgpt.com/*",
+        "https://chat.openai.com/*"
+      ],
+      "css": [
+        "reader.css"
+      ],
+      "js": [
+        "settings.js",
+        "fonts.js",
+        "content.js"
+      ],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon-16.png",
+    "32": "icons/icon-32.png",
+    "48": "icons/icon-48.png",
+    "128": "icons/icon-128.png"
+  }
+}

@@ -1,0 +1,73 @@
+html[data-cpr-enabled="yes"] [data-cpr-content] {
+  font-family: var(--cpr-font-fa, Tahoma, sans-serif) !important;
+  font-size: var(--cpr-size, 16px) !important;
+  font-weight: var(--cpr-weight, 400) !important;
+  line-height: var(--cpr-line, 1.95) !important;
+  letter-spacing: normal !important;
+  overflow-wrap: anywhere;
+}
+html[data-cpr-enabled="yes"] [data-cpr-content="assistant"] { max-width: var(--cpr-width, 860px) !important; }
+/* Expand only conversation layout containers with known ChatGPT classes. */
+html[data-cpr-enabled="yes"] main :is([class*="max-w-(--thread-content-max-width)"], [class*="max-w-[var(--thread-content-max-width)]"]) :is([data-message-author-role]) { min-width: 0; }
+html[data-cpr-enabled="yes"] main :is([class*="max-w-(--thread-content-max-width)"], [class*="max-w-[var(--thread-content-max-width)]"]):has([data-cpr-content="assistant"]) { max-width: var(--cpr-width,860px) !important; }
+html[data-cpr-enabled="yes"] [data-cpr-content] :is(p,li,blockquote,td,th,dt,dd) {font-size: inherit !important; line-height: inherit !important; letter-spacing: normal !important;}
+html[data-cpr-enabled="yes"] [data-cpr-content] p {margin-block: 0 var(--cpr-paragraph,12px) !important;}
+html[data-cpr-enabled="yes"] [data-cpr-content] p:last-child {margin-block-end: 0 !important;}
+html[data-cpr-enabled="yes"] [data-cpr-content] :is(ul,ol) {padding-inline-start: 1.6em !important; padding-inline-end: 0 !important; margin-block: 0 var(--cpr-paragraph,12px) !important;}
+html[data-cpr-enabled="yes"] [data-cpr-content] li {margin-block: 0 var(--cpr-list,6px) !important;}
+html[data-cpr-enabled="yes"] [data-cpr-content] :is(h1,h2,h3,h4,h5,h6) {line-height: 1.55 !important; margin-block: 1.1em .45em !important;}
+html[data-cpr-enabled="yes"] [data-cpr-content] :is(h1,h2,h3,h4,h5,h6):first-child {margin-block-start: 0 !important;}
+html[data-cpr-enabled="yes"] [data-cpr-content] blockquote {border-left:0 !important;border-right:0 !important;border-inline-start:3px solid currentColor !important;padding-inline-start: .85em !important;padding-inline-end:0 !important;}
+html[data-cpr-enabled="yes"] [data-cpr-content] table {max-width: 100%;}
+html[data-cpr-enabled="yes"] [data-cpr-content] :is(td,th) {padding-block: .4em !important;}
+html[data-cpr-enabled="yes"] [data-cpr-dir="rtl"] {direction:rtl !important;text-align:start !important;unicode-bidi:isolate !important;}
+html[data-cpr-enabled="yes"] [data-cpr-dir="ltr"] {direction:ltr !important;text-align:start !important;unicode-bidi:isolate !important;}
+html[data-cpr-enabled="yes"][data-cpr-align="right"] [data-cpr-content] :is(p,h1,h2,h3,h4,h5,h6,li,blockquote,td,th),html[data-cpr-enabled="yes"][data-cpr-align="right"] [data-cpr-content] {text-align:right !important;}
+html[data-cpr-enabled="yes"][data-cpr-align="left"] [data-cpr-content] :is(p,h1,h2,h3,h4,h5,h6,li,blockquote,td,th),html[data-cpr-enabled="yes"][data-cpr-align="left"] [data-cpr-content] {text-align:left !important;}
+html[data-cpr-enabled="yes"] [data-cpr-content] :is(pre,code,kbd,samp) {direction:ltr !important;text-align:left !important;unicode-bidi:isolate !important;font-family:var(--cpr-font-code, ui-monospace, SFMono-Regular, Consolas, monospace) !important;font-size:var(--cpr-code,13px) !important;letter-spacing:normal !important;line-height:1.6 !important;}
+html[data-cpr-enabled="yes"] [data-cpr-content] pre {overflow-x:auto !important;overflow-wrap:normal !important;}
+html[data-cpr-enabled="yes"] [data-cpr-content] :is(.katex,math,mjx-container) {direction:ltr !important;unicode-bidi:isolate !important;}
+html[data-cpr-enabled="yes"] [data-cpr-content] a {unicode-bidi:isolate;}
+
+/* Language and paragraph direction are independent, even when RTL is forced. */
+html[data-cpr-enabled="yes"] [data-cpr-content][data-cpr-lang="en"],html[data-cpr-enabled="yes"] [data-cpr-content] [data-cpr-lang="en"] {font-family:var(--cpr-font-en, system-ui, sans-serif) !important;}
+html[data-cpr-enabled="yes"] [data-cpr-content][data-cpr-lang="fa"],html[data-cpr-enabled="yes"] [data-cpr-content] [data-cpr-lang="fa"] {font-family:var(--cpr-font-fa, Tahoma, sans-serif) !important;}
+
+/* Standalone semantic fallback blocks have no marked Markdown parent. */
+html[data-cpr-enabled="yes"] p[data-cpr-fallback] {margin-block:0 var(--cpr-paragraph,12px) !important;}
+html[data-cpr-enabled="yes"] :is(ul,ol)[data-cpr-fallback] {padding-inline-start:1.6em !important;padding-inline-end:0 !important;margin-block:0 var(--cpr-paragraph,12px) !important;}
+html[data-cpr-enabled="yes"] li[data-cpr-fallback] {margin-block:0 var(--cpr-list,6px) !important;}
+html[data-cpr-enabled="yes"] :is(h1,h2,h3,h4,h5,h6)[data-cpr-fallback] {line-height:1.55 !important;font-size:calc(var(--cpr-size,16px) * 1.15) !important;}
+html[data-cpr-enabled="yes"] [data-cpr-fallback] :is(strong,b,em,i,a,span):not(:is(pre,code,kbd,samp,math,.katex,mjx-container) *) {font-family:inherit !important;}
+html[data-cpr-enabled="yes"] [data-cpr-fallback] :is(p,li,td,th,dt,dd,blockquote) {font-size:inherit !important;line-height:inherit !important;}
+html[data-cpr-enabled="yes"] pre[data-cpr-content] {direction:ltr !important;text-align:left !important;unicode-bidi:isolate !important;font-family:var(--cpr-font-code,monospace) !important;font-size:var(--cpr-code,13px) !important;line-height:1.6 !important;overflow-x:auto !important;overflow-wrap:normal !important;}
+html[data-cpr-enabled="yes"][data-cpr-align="right"] [data-cpr-fallback]:not(pre) {text-align:right !important;}
+html[data-cpr-enabled="yes"][data-cpr-align="left"] [data-cpr-fallback]:not(pre) {text-align:left !important;}
+html[data-cpr-enabled="yes"] h1[data-cpr-fallback]{font-size:calc(var(--cpr-size,16px) * 1.6) !important;}
+html[data-cpr-enabled="yes"] h2[data-cpr-fallback]{font-size:calc(var(--cpr-size,16px) * 1.35) !important;}
+html[data-cpr-enabled="yes"] h3[data-cpr-fallback]{font-size:calc(var(--cpr-size,16px) * 1.2) !important;}
+
+/* Exact content surfaces from the inspected ChatGPT DOM. Do not style whole UI containers. */
+html[data-cpr-enabled="yes"] [data-cpr-surface="composer"] {
+  font-family:var(--cpr-font-fa,Tahoma,sans-serif) !important;
+  font-size:var(--cpr-composer-size,15px) !important;
+  line-height:var(--cpr-composer-line,1.9) !important;
+  font-weight:var(--cpr-weight,400) !important;
+}
+html[data-cpr-enabled="yes"] [data-cpr-surface="composer-block"] {
+  font-family:inherit !important; font-size:inherit !important; line-height:inherit !important;
+}
+html[data-cpr-enabled="yes"] [data-cpr-surface="user"] {
+  font-family:var(--cpr-font-fa,Tahoma,sans-serif) !important;
+  font-size:var(--cpr-size,16px) !important; line-height:var(--cpr-line,1.95) !important;
+  font-weight:var(--cpr-weight,400) !important;
+}
+html[data-cpr-enabled="yes"] :is([data-cpr-surface="composer"],[data-cpr-surface="composer-block"],[data-cpr-surface="user"])[data-cpr-surface-lang="en"] {font-family:var(--cpr-font-en,system-ui,sans-serif) !important;}
+html[data-cpr-enabled="yes"] :is([data-cpr-surface="composer"],[data-cpr-surface="composer-block"],[data-cpr-surface="user"])[data-cpr-surface-lang="fa"] {font-family:var(--cpr-font-fa,Tahoma,sans-serif) !important;}
+html[data-cpr-enabled="yes"] [data-cpr-surface="sidebar"] {font-size:var(--cpr-sidebar-size,14px) !important;line-height:var(--cpr-sidebar-line,1.55) !important;}
+html[data-cpr-enabled="yes"] [data-cpr-surface="sidebar-text"] {font-size:inherit !important;line-height:inherit !important;}
+/* English sidebar labels retain the site's font. Only Persian/mixed titles get the selected Persian family. */
+html[data-cpr-enabled="yes"] :is([data-cpr-surface="sidebar"],[data-cpr-surface="sidebar-text"])[data-cpr-surface-lang="fa"] {font-family:var(--cpr-font-fa,Tahoma,sans-serif) !important;}
+html[data-cpr-enabled="yes"] [data-cpr-surface][data-cpr-surface-dir="rtl"] {direction:rtl !important;text-align:start !important;unicode-bidi:isolate !important;}
+html[data-cpr-enabled="yes"] [data-cpr-surface][data-cpr-surface-dir="ltr"] {direction:ltr !important;text-align:start !important;unicode-bidi:isolate !important;}
+html[data-cpr-enabled="yes"] [data-cpr-surface="composer"] :is(pre,code) {direction:ltr !important;text-align:left !important;font-family:var(--cpr-font-code,monospace) !important;unicode-bidi:isolate !important;}

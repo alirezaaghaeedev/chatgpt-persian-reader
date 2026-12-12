@@ -1,0 +1,8 @@
+dist/
+__pycache__/
+node_modules/
+.env
+*.ttf
+*.otf
+*.woff
+*.woff2
